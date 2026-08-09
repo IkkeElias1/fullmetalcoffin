@@ -570,6 +570,31 @@ section p + p { margin-top: 1rem; }
 .cta-final__panel .hero__actions { margin: 2rem 0 1rem; justify-content: center; }
 .cta-final__meta { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--text-faint); }
 
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+.share__label { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--text-faint); }
+.share a, .share__copy {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+}
+.share a:hover, .share a:focus-visible,
+.share__copy:hover, .share__copy:focus-visible {
+  color: var(--green);
+}
+
 /* footer */
 .site-footer { padding: 3rem 0 2rem; border-top: 1px solid var(--line); }
 .site-footer__inner {

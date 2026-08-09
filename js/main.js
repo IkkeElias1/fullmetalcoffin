@@ -183,4 +183,29 @@
     tick();
     setInterval(tick, 1000);
   }
+
+  /* copy-link share button */
+  var copyBtn = document.querySelector('[data-share-copy]');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var url = copyBtn.getAttribute('data-share-copy');
+      var reset = function () {
+        copyBtn.textContent = '[ COPY LINK ]';
+      };
+      var showCopied = function () {
+        copyBtn.textContent = '[ COPIED ]';
+        setTimeout(reset, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(showCopied, reset);
+      } else {
+        var input = document.createElement('input');
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        try { document.execCommand('copy'); showCopied(); } catch (e) { reset(); }
+        document.body.removeChild(input);
+      }
+    });
+  }
 })();
